@@ -9,7 +9,8 @@ import { VisualEditing } from 'next-sanity/visual-editing'
 import { ProgressiveBlur } from '@/components/ui/progressive-blur'
 import { ConsentBanner, ConsentDialog, ConsentRoot } from 'c15t/next'
 import { JsonLd } from '@/components/json-ld'
-import { getSchemaOrg } from '@/lib/schema-org'
+import { getSchemaOrg, SITE_URL } from '@/lib/schema-org'
+import type { Metadata } from 'next'
 
 import { configQuery } from '@/sanity/queries'
 import { notFound } from 'next/navigation'
@@ -42,6 +43,20 @@ const agrandir = localFont({
     },
   ],
 })
+
+// Point AI agents to llms.txt from every page's <head>
+export const metadata: Metadata = {
+  alternates: {
+    types: {
+      'text/plain': [
+        {
+          url: `${SITE_URL}/llms.txt`,
+          title: 'LLM instructions and website overview',
+        },
+      ],
+    },
+  },
+}
 
 export default async function RootLayout({
   children,
