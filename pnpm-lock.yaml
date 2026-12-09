@@ -65,6 +65,9 @@ importers:
       '@c15t/integrations':
         specifier: 3.1.0
         version: 3.1.0(typescript@5.9.3)
+      '@c15t/translations':
+        specifier: 3.1.0
+        version: 3.1.0
       '@hookform/resolvers':
         specifier: ^5.2.2
         version: 5.2.2(react-hook-form@7.71.1(react@19.2.3))

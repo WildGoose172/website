@@ -8,6 +8,7 @@ import '../globals.css'
 import { VisualEditing } from 'next-sanity/visual-editing'
 import { ProgressiveBlur } from '@/components/ui/progressive-blur'
 import { ConsentBanner, ConsentDialog, ConsentRoot } from 'c15t/next'
+import { translations as nl } from '@c15t/translations/nl'
 import { JsonLd } from '@/components/json-ld'
 import { getSchemaOrg, SITE_URL } from '@/lib/schema-org'
 import type { Metadata } from 'next'
@@ -86,7 +87,7 @@ export default async function RootLayout({
     <html lang={locale}>
       <body className={`${inter.variable} ${agrandir.variable} antialiased`}>
         <JsonLd data={getSchemaOrg(locale)} />
-        <ConsentRoot>
+        <ConsentRoot options={{ i18n: { locale, messages: { nl } } }}>
           <ConsentBanner />
           <ConsentDialog />
           <NextIntlClientProvider>
