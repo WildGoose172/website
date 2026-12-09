@@ -1,9 +1,10 @@
-import { defineConsentConfig, hosted } from 'c15t/next'
+import { defineConsentConfig, offline } from 'c15t/next'
 import { gtag } from '@c15t/integrations/google-tag'
 
-// The backend URL comes from NEXT_PUBLIC_C15T_BACKEND_URL.
+// Temporary (WG-325): offline() keeps the visitor's choice in the browser
+// (localStorage + first-party cookie) and makes no calls to Inth.
 export default defineConsentConfig({
-  mode: hosted(),
+  mode: offline(),
   options: {
     consentCategories: ['necessary', 'measurement', 'marketing'],
   },
