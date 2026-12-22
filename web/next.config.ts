@@ -4,6 +4,26 @@ import { withConsentManifest } from 'c15t/next/build'
 import { redirectsQuery } from '@/sanity/queries'
 import { client } from '@/sanity/client'
 
+const studioUrl = process.env.NEXT_PUBLIC_SANITY_STUDIO_URL
+const frameAncestors = [
+  "'self'",
+  'https://www.sanity.io',
+  ...(studioUrl ? [new URL(studioUrl).origin] : []),
+].join(' ')
+
+const securityHeaders = [
+  { key: 'X-Content-Type-Options', value: 'nosniff' },
+  { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+  {
+    key: 'Permissions-Policy',
+    value: 'camera=(), microphone=(), geolocation=()',
+  },
+  {
+    key: 'Content-Security-Policy',
+    value: `frame-ancestors ${frameAncestors}; object-src 'none'; base-uri 'self'`,
+  },
+]
+
 const nextConfig: NextConfig = {
   images: {
     qualities: [75, 90, 100],
@@ -13,6 +33,9 @@ const nextConfig: NextConfig = {
         hostname: 'cdn.sanity.io',
       },
     ],
+  },
+  async headers() {
+    return [{ source: '/:path*', headers: securityHeaders }]
   },
   async redirects() {
     const redirects = await client.fetch(redirectsQuery)
